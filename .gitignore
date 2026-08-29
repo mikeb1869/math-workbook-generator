@@ -1,0 +1,11 @@
+# Generated output (samples/ holds the committed reference copies instead)
+*_interior.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
