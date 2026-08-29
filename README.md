@@ -1,8 +1,8 @@
 # Math Workbook Generator
 
 A small, config-driven publishing engine that generates print-ready KDP
-paperback interiors for a series of elementary math practice workbooks —
-Multiplication, Division, and Addition & Subtraction — from a shared
+paperback interiors for a series of elementary math practice workbooks
+(Multiplication, Division, and Addition & Subtraction) from a shared
 rendering system in [`engine/`](./engine).
 
 Each book is ~100 pages, thousands of arithmetic problems, a
@@ -21,8 +21,8 @@ front and back matter — deterministically, from a seed.
 The interesting engineering problem wasn't "generate a PDF." It was:
 three books that are clearly the same *product family* (same layout
 language, same print specs, same series motifs) but with real,
-non-negotiable differences — different operations, different audiences,
-different number ranges — and figuring out where to draw the line
+non-negotiable differences (different operations, different audiences,
+different number ranges) and figuring out where to draw the line
 between *shared* and *book-specific* without either duplicating
 everything or forcing a false uniformity.
 
@@ -46,11 +46,11 @@ Each book file is intentionally thin. It owns three things that are
 *genuinely* specific to that title and shouldn't be forced into a shared
 abstraction:
 
-- **Problem generation** — the actual math and the variety rules (see
+- **Problem generation** - the actual math and the variety rules (see
   below). Multiplication draws factor pairs; Division builds a problem
   *from* its answer so a remainder is structurally impossible; Addition &
   Subtraction generates two operations and interleaves them.
-- **Front/back matter content** — title pages, reference tables (a
+- **Front/back matter content** - title pages, reference tables (a
   multiplication grid vs. a division facts table vs. an addition table),
   and the certificate. The *shapes* are shared (`draw_stopwatch`,
   `draw_award_seal`); the content isn't.
@@ -61,8 +61,8 @@ abstraction:
   audience-driven decisions, not accidental duplication — see
   `drill_page.py`'s docstring for the reasoning.
 
-Everything else — page layout, margins, the two header styles, the
-drawing primitives, the answer-key renderer — is shared, because it was
+Everything else (page layout, margins, the two header styles, the
+drawing primitives, the answer-key renderer) is shared, because it was
 either byte-identical or functionally identical across all three books
 before the refactor. See [CHANGELOG.md](./CHANGELOG.md) for what that
 refactor found and fixed.
@@ -86,7 +86,7 @@ because it's teaching a relationship, not just presenting problems.
 
 ## Correctness, by construction
 
-Every problem is generated *with* its answer — there is no separate "now
+Every problem is generated *with* its answer. There is no separate "now
 compute the key" step that could drift out of sync with the drill page.
 `engine/answer_keys.py` renders the key straight from the same records
 used to draw the blanks. A generated book is validated before publishing:
